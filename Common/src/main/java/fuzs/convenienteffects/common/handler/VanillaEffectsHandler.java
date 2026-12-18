@@ -3,7 +3,6 @@ package fuzs.convenienteffects.common.handler;
 import fuzs.convenienteffects.common.ConvenientEffects;
 import fuzs.convenienteffects.common.config.ServerConfig;
 import fuzs.puzzleslib.common.api.event.v1.data.MutableDouble;
-import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -34,6 +33,6 @@ public class VanillaEffectsHandler {
     }
 
     public static float getVisibilityMultiplier(int amplifier) {
-        return Mth.clamp(1.0F / (float) Math.sqrt(Math.max(1.0F, amplifier + 1.0F)), 0.0F, 1.0F);
+        return Math.clamp(1.0F / (float) Math.sqrt(Math.max(1.0F, amplifier + 1.0F)), 0.0F, 1.0F);
     }
 }

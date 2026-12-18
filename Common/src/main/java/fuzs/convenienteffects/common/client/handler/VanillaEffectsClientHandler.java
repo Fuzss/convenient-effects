@@ -41,7 +41,7 @@ public class VanillaEffectsClientHandler {
 
     /**
      * Values for {@code renderDistanceInChunks} and {@code renderDistanceInBlocks} are copied from
-     * {@link net.minecraft.client.renderer.fog.FogRenderer#setupFog(Camera, int, DeltaTracker, float, ClientLevel)}.
+     * {@link net.minecraft.client.renderer.fog.FogRenderer#setupFog(Camera, int, DeltaTracker, float, ClientLevel, boolean)}.
      */
     private static void onSetupFireResistanceFog(Camera camera, float partialTick, FogType fogType, FogData fogData) {
         if (!ConvenientEffects.CONFIG.get(ClientConfig.class).betterFireResistanceVision) {
@@ -57,7 +57,7 @@ public class VanillaEffectsClientHandler {
                 fogDistance = 1.0F;
             } else {
                 float effectFadeTime = ConvenientEffects.CONFIG.get(ClientConfig.class).effectFadeTime * 20.0F;
-                fogDistance = Mth.clamp((mobEffectInstance.getDuration() - partialTick) / effectFadeTime, 0.0F, 1.0F);
+                fogDistance = Math.clamp((mobEffectInstance.getDuration() - partialTick) / effectFadeTime, 0.0F, 1.0F);
             }
 
             int renderDistanceInChunks = Minecraft.getInstance().options.getEffectiveRenderDistance();

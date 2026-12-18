@@ -3,7 +3,6 @@ package fuzs.convenienteffects.common.mixin.client;
 import fuzs.convenienteffects.common.ConvenientEffects;
 import fuzs.convenienteffects.common.config.ClientConfig;
 import net.minecraft.client.renderer.GameRenderer;
-import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -24,7 +23,7 @@ abstract class GameRendererMixin {
         MobEffectInstance mobEffect = camera.getEffect(MobEffects.NIGHT_VISION);
         if (mobEffect != null && !mobEffect.isInfiniteDuration()) {
             float fadeTime = ConvenientEffects.CONFIG.get(ClientConfig.class).effectFadeTime * 20.0F;
-            float nightVisionScale = Mth.clamp((mobEffect.getDuration() - a) / fadeTime, 0.0F, 1.0F);
+            float nightVisionScale = Math.clamp((mobEffect.getDuration() - a) / fadeTime, 0.0F, 1.0F);
             callback.setReturnValue(nightVisionScale);
         }
     }
